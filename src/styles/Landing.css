@@ -1,0 +1,103 @@
+.landing-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 70px;
+
+  width: 80%;
+  max-width: 1100px;
+
+  padding: 30px 10px;
+}
+
+/* Bigger, centered, circular image */
+.landing-img {
+  width: 320px;
+  height: 320px;
+
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 5px solid var(--accent-color);
+  box-shadow: 0 0 40px rgba(0, 234, 255, 0.35);
+
+  transform: translateX(-20px); /* shift image slightly left */
+}
+
+.landing-text {
+  max-width: 520px;
+}
+
+.landing-text h1 {
+  font-size: 3rem;
+  white-space: nowrap;
+  color: var(--text-color);
+}
+
+.landing-text .highlight {
+  color: var(--accent-color);
+}
+
+.landing-text h3 {
+  font-size: 1.6rem;
+  color: var(--secondary-accent);
+  margin-bottom: 10px;
+}
+
+.landing-text p {
+  font-size: 1.15rem;
+  color: #cfeaff;
+}
+
+/* 📱 Mobile Responsive */
+@media (max-width: 900px) {
+  .landing-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .landing-img {
+    width: 260px;
+    height: 260px;
+    transform: translateX(0);
+  }
+
+  .landing-text h1 {
+    font-size: 2.4rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .landing-text h1 {
+    font-size: 2rem;
+  }
+  
+  .landing-img {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* ✨ Medium Laptops (1024px – 1366px) */
+@media (max-width: 1280px) {
+  .landing-container {
+    gap: 40px; /* reduce spacing between image and text */
+  }
+
+  .landing-img {
+    width: 260px;
+    height: 260px;
+    transform: translateX(0); /* no shift needed */
+  }
+
+  .landing-text {
+    max-width: 450px; /* more room for name */
+  }
+
+  .landing-text h1 {
+    font-size: 2.5rem;
+    white-space: normal; /* allow wrapping on medium screens */
+  }
+}
+

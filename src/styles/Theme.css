@@ -1,0 +1,13 @@
+:root {
+  --bg-dark-1: #0a0f1f;
+  --bg-dark-2: #111726;
+  --bg-dark-3: #1b2233;
+
+  --glass-light: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.25);
+
+  --accent-color: #00eaff;     /* Cyan */
+  --secondary-accent: #8ffaff; /* Light Ice Blue */
+
+  --text-color: #e6f7ff;
+}

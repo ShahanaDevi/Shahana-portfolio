@@ -1,0 +1,108 @@
+@media (max-width: 900px) {
+  .section {
+    margin-left: 60px; /* sidebar collapses */
+    padding: 70px 0;
+  }
+
+  .section-content {
+    width: 90%;
+    padding: 30px 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .section {
+    margin-left: 0;
+    padding: 90px 0;
+  }
+
+  .section-content {
+    width: 92%;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-content {
+    width: 92%;
+    padding: 25px 20px;
+  }
+}
+
+
+
+/* ==============================
+   GLOBAL SECTION CONTAINER
+=============================== */
+.section {
+  min-height: 100vh;
+  padding: 90px 0;
+
+  margin-left: 170px; /* Sidebar width */
+  
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section.hidden {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+
+/* ===============================
+   GLASS CARD WRAPPER
+=============================== */
+.section-content {
+  width: 80%;
+  max-width: 1100px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+
+  border-radius: 20px;
+  padding: 50px 60px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  box-shadow: 0 0 45px rgba(0, 0, 0, 0.45),
+              inset 0 0 45px rgba(0, 200, 255, 0.08);
+
+  transition: 0.4s ease;
+}
+
+.section-content:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 70px rgba(0, 234, 255, 0.35),
+              inset 0 0 70px rgba(0, 234, 255, 0.12);
+}
+
+
+/* ===============================
+   TEXT STYLING
+=============================== */
+h2 {
+  font-size: 2.4rem;
+  color: var(--secondary-accent);
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+p, li {
+  font-size: 1.2rem;
+  color: var(--text-color);
+  line-height: 1.8;
+}
+
+ul { padding: 0; list-style: none; }
+li { margin-bottom: 14px; }

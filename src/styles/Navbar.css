@@ -1,0 +1,174 @@
+/* ============================================
+   MAIN SIDEBAR (DESKTOP)
+============================================ */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 100vh;
+
+  background: linear-gradient(180deg, #031224, #041a30);
+  border-right: 2px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.15);
+
+  padding: 30px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  overflow-y: auto;
+  z-index: 5000;
+
+  transition: 0.35s ease-in-out;
+  border-radius: 0 30px 30px 0;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+/* scrollbar for Chrome */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ============================================
+   PROFILE PIC
+============================================ */
+.sidebar-pic {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 3px solid #00eaff;
+  box-shadow: 0 0 12px #00eaff;
+}
+
+.sidebar-name {
+  margin-top: 12px;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ============================================
+   LINKS
+============================================ */
+.sidebar-links {
+  list-style: none;
+  margin-top: 25px;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px; /* small gap */
+}
+
+.sidebar-links li {
+  padding: 7px 0;
+  padding-left: 40px;
+
+  text-align: left;
+  font-size: 0.95rem;
+  color: #d5e6ff;
+
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+/* Hover effect */
+.sidebar-links li:hover {
+  color: #00eaff;
+  padding-left: 46px;
+}
+
+/* ============================================
+   ACTIVE LINK (highlight + neon bar)
+============================================ */
+.sidebar-links li.active {
+  color: #00eaff;
+  font-weight: 600;
+  padding-left: 48px;
+  position: relative;
+}
+
+.sidebar-links li.active::before {
+  content: "";
+  position: absolute;
+  left: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 60%;
+  background: #00eaff;
+  border-radius: 4px;
+  box-shadow: 0 0 10px #00eaff,
+              0 0 20px #00eaff;
+}
+
+/* ============================================
+   MOBILE SETTINGS
+============================================ */
+.mobile-hamburger {
+  display: none;
+}
+
+.close-btn {
+  display: none;
+}
+
+.overlay {
+  display: none;
+}
+
+/* ============================================
+   MOBILE MODE (≤768px)
+============================================ */
+@media (max-width: 768px) {
+
+  .mobile-hamburger {
+    display: block;
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    font-size: 2rem;
+    color: #00eaff;
+    cursor: pointer;
+    z-index: 9000;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: 240px;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .close-btn {
+    display: block;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #00eaff;
+  }
+
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 4000;
+  }
+}
